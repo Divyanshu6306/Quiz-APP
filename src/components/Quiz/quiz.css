@@ -1,0 +1,293 @@
+/* General Page */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.7s ease-in-out;
+}
+
+/* Quiz container */
+.container {
+  width: 90%;
+  max-width: 650px;
+  background: rgba(255, 255, 255, 0.7); /* more transparent */
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  animation: fadeIn 0.6s ease-in-out;
+  backdrop-filter: blur(10px) saturate(140%); /* softer blur effect */
+  transition: background 0.6s ease; /* smooth color change */
+}
+/* Title */
+.container h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+/* Divider */
+.container hr {
+  margin: 15px 0;
+  border: none;
+  height: 2px;
+  background: #eaeaea;
+}
+
+/* Question */
+.container h2 {
+  font-size: 20px;
+  margin: 20px 0;
+  color: #34495e;
+  font-weight: 600;
+}
+
+/* Options */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  background: #f9f9f9;
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 16px;
+  color: #2c3e50;
+  border: 2px solid transparent;
+}
+
+ul li:hover {
+  background: #ecf7ff;
+  border-color: #3498db;
+  transform: translateY(-2px);
+}
+
+/* Correct answer */
+ul li.correct {
+  background: #d4edda;
+  border-color: #28a745;
+  color: #155724;
+  font-weight: bold;
+}
+
+/* Wrong answer */
+ul li.wrong {
+  background: #f8d7da;
+  border-color: #dc3545;
+  color: #721c24;
+  font-weight: bold;
+}
+
+/* Buttons */
+button {
+  margin-top: 20px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  background: #3498db;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: #217dbb;
+  transform: scale(1.05);
+}
+
+button:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+}
+
+/* Question index */
+.index {
+  margin-top: 15px;
+  font-size: 15px;
+  color: #7f8c8d;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  width: 0%;
+  transition: width 0.4s ease-in-out;
+}
+
+/* Result Screen */
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.result h1 {
+  font-size: 26px;
+  color: #2c3e50;
+}
+
+.result h2 {
+  font-size: 22px;
+  margin: 15px 0;
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.result button {
+  margin-top: 20px;
+  background: #e67e22;
+}
+
+.result button:hover {
+  background: #ca6412;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    padding: 20px;
+  }
+
+  .container h1 {
+    font-size: 24px;
+  }
+
+  .container h2 {
+    font-size: 18px;
+  }
+
+  ul li {
+    font-size: 15px;
+    padding: 12px;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+}
+/* Progress Bar */
+.progress {
+  width: 100%;
+  height: 10px;
+  background: #ddd;
+  border-radius: 5px;
+  margin: 10px 0 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  transition: width 0.5s ease-in-out; /* 🔥 animation */
+}
+/* === Answer feedback animations === */
+
+/* Pulse animation for correct answers */
+@keyframes pulseCorrect {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); background-color: #c3e6cb; }
+  100% { transform: scale(1); }
+}
+
+/* Pulse animation for wrong answers */
+@keyframes pulseWrong {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.95); background-color: #f5c6cb; }
+  100% { transform: scale(1); }
+}
+
+ul li.correct {
+  background: #d4edda;
+  border-color: #28a745;
+  color: #155724;
+  font-weight: bold;
+  animation: pulseCorrect 0.4s ease; /* ✅ animate on correct */
+}
+
+ul li.wrong {
+  background: #f8d7da;
+  border-color: #dc3545;
+  color: #721c24;
+  font-weight: bold;
+  animation: pulseWrong 0.4s ease; /* ✅ animate on wrong */
+}
+/* Dynamic container themes */
+.container.theme-0 { background: rgba(255, 255, 255, 0.7); } /* white */
+.container.theme-1 { background: rgba(240, 248, 255, 0.7); } /* light blue */
+.container.theme-2 { background: rgba(255, 250, 240, 0.7); } /* ivory */
+.container.theme-3 { background: rgba(245, 255, 250, 0.7); } /* mint */
+.container.theme-4 { background: rgba(255, 240, 245, 0.7); } /* pink */
+/* Dynamic container themes - one per question */
+.container.theme-0 { background: rgba(255, 255, 255, 0.7); } /* White */
+.container.theme-1 { background: rgba(240, 248, 255, 0.7); } /* Light blue */
+.container.theme-2 { background: rgba(255, 250, 240, 0.7); } /* Ivory */
+.container.theme-3 { background: rgba(245, 255, 250, 0.7); } /* Mint */
+.container.theme-4 { background: rgba(255, 240, 245, 0.7); } /* Pink */
+.container.theme-5 { background: rgba(255, 245, 238, 0.7); } /* Seashell */
+.container.theme-6 { background: rgba(230, 230, 250, 0.7); } /* Lavender */
+.container.theme-7 { background: rgba(240, 255, 255, 0.7); } /* Azure */
+.container.theme-8 { background: rgba(250, 240, 230, 0.7); } /* Linen */
+.container.theme-9 { background: rgba(255, 228, 225, 0.7); } /* Misty Rose */
+/* Background wrapper */
+/* Timer UI */
+.timer {
+  width: 100%;
+  margin: 6px 0 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.timer-number {
+  font-weight: 700;
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+.timer-bar {
+  width: 100%;
+  max-width: 420px;
+  height: 8px;
+  background: #e6e6e6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff7a18, #af002d);
+  width: 100%;
+  transition: width 0.25s linear;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+

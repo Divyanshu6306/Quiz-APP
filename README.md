@@ -1,12 +1,6 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Quiz app using react + vite , created components of the Quiz incluting with css files.
+we can able to run this code through VScode opening the main file quiz-app  simply through terminal,passing the commands in the powershellcmd first command to run "npm run dev".
+Then press enter then after successful execution of command you will get the link of vite localHost like this " http://localhost:5173/" then copy that link and paste it on browser or press Shift+click
+Quiz app will start with a sweet background music , countdown of 10sec for every question , calm backqround images , mute/unmute button is available , live progress bar , after every attempt participant can restart the quix , everytime questions will be new to participant
+Particiapnt can see the score after finishing the quiz and will get discription on choosen wrong vs wright answer.
+intresting mind game...........
